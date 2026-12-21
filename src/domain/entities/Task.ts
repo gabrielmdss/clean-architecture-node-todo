@@ -25,7 +25,7 @@ export class Task {
     }
 
     complete() {
-        if (this._completed) throw new Error('Task alreadt completed');
+        if (this._completed) throw new Error('Task already completed');
         this._completed = true;
     };
 
