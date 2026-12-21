@@ -1,0 +1,35 @@
+{
+  "name": "clean-architecture-node-todo",
+  "version": "1.0.0",
+  "description": "",
+  "main": "dist/main/server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node dist/main/server.js",
+    "dev": "tsx watch src/main/server.ts",
+    "build": "tsc",
+    "test": "vitest"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gabrielmdss/clean-architecture-node-todo.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/gabrielmdss/clean-architecture-node-todo/issues"
+  },
+  "homepage": "https://github.com/gabrielmdss/clean-architecture-node-todo#readme",
+  "dependencies": {
+    "fastify": "^5.12.10",
+    "mongodb": "^7.10.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
