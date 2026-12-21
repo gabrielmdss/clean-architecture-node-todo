@@ -30,7 +30,7 @@ export class Task {
     };
 
     private static validateTitle(title: string) {
-        if (title.trim().length > 3) throw new Error('Title must have at least 3 characters')
+        if (title.trim().length < 3)  throw new Error('Title must have at least 3 characters')
     }
 
 }
