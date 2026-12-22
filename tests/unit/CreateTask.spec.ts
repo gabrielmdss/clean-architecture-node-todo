@@ -11,7 +11,7 @@ describe('CreateTask', () => {
         sut = new CreateTask(repository);
     });
 
-    it('Create a pending task and persists it', async () => {
+    it('creates a pending task and persists it', async () => {
         const output = await sut.execute({ title: 'Study Clean Architecture' });
 
         expect(output.id).toBeDefined();
