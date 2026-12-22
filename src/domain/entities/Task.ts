@@ -1,3 +1,5 @@
+import { DomainError } from "../errors/DomainError";
+
 export class Task {
     private constructor(
         public readonly id: string,
@@ -25,12 +27,12 @@ export class Task {
     }
 
     complete() {
-        if (this._completed) throw new Error('Task already completed');
+        if (this._completed) throw new DomainError('Task already completed');
         this._completed = true;
     };
 
     private static validateTitle(title: string) {
-        if (title.trim().length < 3)  throw new Error('Title must have at least 3 characters')
+        if (title.trim().length < 3)  throw new DomainError('Title must have at least 3 characters')
     }
 
 }
