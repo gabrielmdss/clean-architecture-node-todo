@@ -1,7 +1,7 @@
 import { z } from 'zod'
 
 const envSchema = z.object({
-    MONGO_URL: z.string().url(),
+    MONGO_URL: z.url(),
     MONGO_DB: z.string().min(1),
     PORT: z.coerce.number().default(3333),
 });
