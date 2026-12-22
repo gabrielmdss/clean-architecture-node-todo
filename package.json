@@ -1,20 +1,22 @@
 {
   "name": "clean-architecture-node-todo",
   "version": "1.0.0",
-  "description": "",
+  "description": "To-do REST API built with Clean Architecture using Node.js, TypeScript, Fastify and MongoDB",
   "main": "dist/main/server.js",
   "scripts": {
     "dev": "tsx watch --env-file=.env src/main/server.ts",
     "start": "node --env-file=.env dist/main/server.js",
     "build": "tsc",
-    "test": "vitest"
+    "test": "vitest",
+    "test:run": "vitest run",
+    "typecheck": "tsc --noEmit"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/gabrielmdss/clean-architecture-node-todo.git"
   },
   "keywords": [],
-  "author": "",
+  "author": "Gabriel",
   "license": "ISC",
   "bugs": {
     "url": "https://github.com/gabrielmdss/clean-architecture-node-todo/issues"
