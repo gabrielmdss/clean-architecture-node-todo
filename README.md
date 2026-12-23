@@ -1,5 +1,7 @@
 # Clean Architecture Node Todo
 
+[![CI](https://github.com/gabrielmdss/clean-architecture-node-todo/actions/workflows/ci.yml/badge.svg)](https://github.com/gabrielmdss/clean-architecture-node-todo/actions/workflows/ci.yml)
+
 A small to-do REST API built with **Node.js, TypeScript, Fastify and MongoDB**. It follows **Clean Architecture**.
 
 > **Honest disclaimer:** this architecture is overkill for a CRUD this size. A to-do API could live in a single file with a few route handlers. I built it this way on purpose, to show how I organize code, isolate business rules and keep dependencies pointing inward. That matters once a project grows past a handful of endpoints.
