@@ -118,6 +118,10 @@ Error responses:
 | `422`  | Any other business rule violation (`DomainError`), e.g. task already completed |
 | `500`  | Unexpected errors (logged, generic message returned)                  |
 
+### API docs
+
+Interactive Swagger UI at `http://localhost:3333/docs` (OpenAPI spec at `/docs/json`), generated from the same Zod schemas that validate requests.
+
 ---
 
 ## Technical decisions
@@ -127,7 +131,7 @@ Error responses:
 - **One class per use case.** Each use case has a single `execute()` method and receives its dependencies through the constructor. That keeps the use cases small, explicit and easy to test.
 - **DTOs at the application boundary.** Use cases return a `TaskDTO` built by `TaskMapper`, never the entity itself. HTTP clients can't depend on the entity's internals.
 - **An error hierarchy instead of status codes in the domain.** The domain throws `DomainError` subclasses. A single Fastify `errorHandler` in `infra/http` maps them to HTTP status codes. The domain knows nothing about HTTP.
-- **Two kinds of validation.** Zod checks the shape of the input at the edge (the controller). Business rules, such as a title needing at least 3 characters, live in the entity. They answer different questions and change for different reasons.
+- **Two kinds of validation.** Zod checks the shape of the input at the edge (the route schemas). Business rules, such as a title needing at least 3 characters, live in the entity. They answer different questions and change for different reasons.
 - **Manual dependency injection.** `container.ts` wires everything by hand. With this few classes, a DI framework (tsyringe, InversifyJS) would add decorators and magic without any real benefit.
 - **Env validated at startup.** `config/env.ts` parses `process.env` with zod, so a bad configuration makes the app fail at boot instead of at the first request.
 - **The app is built separately from the server.** `buildApp(db)` returns a configured Fastify instance and doesn't listen on a port. That makes it ready for HTTP tests with `app.inject()`.
@@ -155,8 +159,3 @@ Error responses:
 - Pagination for `GET /tasks`
 - A `Dockerfile` for the API itself
 - CI that runs lint, tests and the build
-
-### API docs
-
-Interactive Swagger UI at `http://localhost:3333/docs` (OpenAPI spec at `/docs/json`),
-generated from the same Zod schemas that validate requests.
