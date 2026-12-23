@@ -15,7 +15,7 @@ export function taskRoutes(controller: TaskController) {
         }, controller.create)
         app.get('/tasks', {
             schema: {
-                tags: ['Task'],
+                tags: ['Tasks'],
                 summary: 'List all tasks, newest first',
                 response: { 200: z.array(taskSchema) },
             },

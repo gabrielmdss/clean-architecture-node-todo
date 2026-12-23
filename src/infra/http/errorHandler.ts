@@ -1,5 +1,4 @@
 import { FastifyError, FastifyReply, FastifyRequest } from "fastify";
-import { ZodError } from "zod";
 import { DomainError } from "../../domain/errors/DomainError";
 import { TaskNotFoundError } from "../../domain/errors/TaskNotFoundError";
 import { hasZodFastifySchemaValidationErrors } from "fastify-type-provider-zod";

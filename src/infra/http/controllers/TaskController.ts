@@ -6,9 +6,6 @@ import { CompleteTask } from "../../../application/use-cases/CompleteTask";
 import { DeleteTask } from "../../../application/use-cases/DeleteTask";
 import { createTaskBodySchema, taskIdParamsSchema } from "../schemas/task.schemas";
 
-const createTaskBody = z.object({ title: z.string().min(1).max(100) });
-const taskIdParams = z.object({ id: z.uuid() });
-
 type CreateTaskRequest = FastifyRequest<{ Body: z.infer<typeof createTaskBodySchema> }>;
 type TaskIdRequest = FastifyRequest<{ Params: z.infer<typeof taskIdParamsSchema> }>;
 
@@ -21,8 +18,7 @@ export class TaskController {
     ) { };
 
     create = async (req: CreateTaskRequest, reply: FastifyReply) => {
-        const body = createTaskBody.parse(req.body)
-        const task = await this.createTask.execute(body)
+        const task = await this.createTask.execute(req.body)
         return reply.status(201).send(task)
     };
 
@@ -32,13 +28,13 @@ export class TaskController {
     };
 
     complete = async (req: TaskIdRequest, reply: FastifyReply) => {
-        const { id } = taskIdParams.parse(req.params)
+        const { id } = req.params
         const task = await this.completeTask.execute({ id })
         return reply.send(task)
     };
 
     delete = async (req: TaskIdRequest, reply: FastifyReply) => {
-        const { id } = taskIdParams.parse(req.params)
+        const { id } = req.params
         await this.deleteTask.execute({ id })
         return reply.status(204).send()
     };
