@@ -155,3 +155,8 @@ Error responses:
 - Pagination for `GET /tasks`
 - A `Dockerfile` for the API itself
 - CI that runs lint, tests and the build
+
+### API docs
+
+Interactive Swagger UI at `http://localhost:3333/docs` (OpenAPI spec at `/docs/json`),
+generated from the same Zod schemas that validate requests.
