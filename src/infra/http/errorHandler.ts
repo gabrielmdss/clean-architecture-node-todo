@@ -2,10 +2,11 @@ import { FastifyError, FastifyReply, FastifyRequest } from "fastify";
 import { ZodError } from "zod";
 import { DomainError } from "../../domain/errors/DomainError";
 import { TaskNotFoundError } from "../../domain/errors/TaskNotFoundError";
+import { hasZodFastifySchemaValidationErrors } from "fastify-type-provider-zod";
 
 export function errorHandler(error: FastifyError, req: FastifyRequest, reply: FastifyReply) {
-    if (error instanceof ZodError) {
-        return reply.status(400).send({ message: 'Validation error', issues: error.issues })
+    if (hasZodFastifySchemaValidationErrors(error)) {
+        return reply.status(400).send({ message: 'Validation error', issues: error.validation })
     };
 
     if (error instanceof TaskNotFoundError) {
